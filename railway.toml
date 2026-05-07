@@ -1,0 +1,14 @@
+# Railway.app Configuration for XYZ Corp Project Management API
+
+[build]
+builder = "dockerfile"
+
+[deploy]
+startCommand = "gunicorn app:app --bind 0.0.0.0:$PORT --workers 4 --worker-class sync --timeout 120"
+healthcheckPath = "/api/health"
+healthcheckTimeout = 30
+
+[env]
+# Environment variables for Railway deployment
+FLASK_ENV = "production"
+FLASK_APP = "app.py"
